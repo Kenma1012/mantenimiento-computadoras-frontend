@@ -26,13 +26,13 @@ import { MenuUsuario } from '../../shared/menu-usuario/menu-usuario';
 
 export class Cliente implements OnInit {
 
-  private fb = inject(FormBuilder);
-  private authService = inject(AuthService);
-  private equipoService = inject(EquipoService);
-  private solicitudService = inject(SolicitudService);
-  private comprobanteService = inject(ComprobanteService);
-  private clienteService = inject(ClienteService);
-  private router = inject(Router);
+  private readonly fb = inject(FormBuilder);
+  private readonly authService = inject(AuthService);
+  private readonly equipoService = inject(EquipoService);
+  private readonly solicitudService = inject(SolicitudService);
+  private readonly comprobanteService = inject(ComprobanteService);
+  private readonly clienteService = inject(ClienteService);
+  private readonly router = inject(Router);
 
   usuario = this.authService.getUsuario();
 
@@ -268,7 +268,7 @@ export class Cliente implements OnInit {
 
   // Devuelve la clase CSS según el estado (ej: EN_PROCESO -> estado-en-proceso)
   claseEstado(estado: string): string {
-    return 'estado-' + (estado || '').toLowerCase().replace(/_/g, '-');
+    return 'estado-' + (estado || '').toLowerCase().replaceAll('_', '-');
   }
   // Los enlaces href="#seccion" del panel hacen scroll a esa sección
   // en vez de navegar a la raíz del sitio (que redirige al login)

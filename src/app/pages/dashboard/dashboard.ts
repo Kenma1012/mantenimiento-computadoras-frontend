@@ -19,10 +19,10 @@ import { Solicitud } from '../../models/solicitud.model';
 })
 export class Dashboard implements OnInit {
 
-  private authService = inject(AuthService);
-  private clienteService = inject(ClienteService);
-  private equipoService = inject(EquipoService);
-  private solicitudService = inject(SolicitudService);
+  private readonly authService = inject(AuthService);
+  private readonly clienteService = inject(ClienteService);
+  private readonly equipoService = inject(EquipoService);
+  private readonly solicitudService = inject(SolicitudService);
 
   usuario = this.authService.getUsuario();
 
@@ -81,6 +81,6 @@ export class Dashboard implements OnInit {
 
   // EN_PROCESO -> estado-en-proceso
   claseEstado(estado: string): string {
-    return 'estado-' + (estado || '').toLowerCase().replace(/_/g, '-');
+    return 'estado-' + (estado || '').toLowerCase().replaceAll('_', '-');
   }
 }

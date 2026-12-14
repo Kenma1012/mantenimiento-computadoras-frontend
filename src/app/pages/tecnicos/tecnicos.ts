@@ -14,8 +14,8 @@ import { Tecnico } from '../../models/tecnico.model';
 })
 export class Tecnicos implements OnInit {
 
-  private fb = inject(FormBuilder);
-  private tecnicoService = inject(TecnicoService);
+  private readonly fb = inject(FormBuilder);
+  private readonly tecnicoService = inject(TecnicoService);
 
   tecnicos = signal<Tecnico[]>([]);
   cargando = signal(false);

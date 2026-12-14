@@ -159,9 +159,9 @@ import { AuthService } from '../../core/services/auth.service';
 })
 export class MenuUsuario {
 
-  private authService = inject(AuthService);
-  private router = inject(Router);
-  private elemento = inject(ElementRef);
+  private readonly authService = inject(AuthService);
+  private readonly router = inject(Router);
+  private readonly elemento = inject(ElementRef);
 
   usuario = this.authService.getUsuario();
 

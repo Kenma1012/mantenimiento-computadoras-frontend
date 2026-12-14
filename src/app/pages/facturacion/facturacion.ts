@@ -22,12 +22,12 @@ import { Comprobante, DetalleSolicitud } from '../../models/facturacion.model';
 })
 export class Facturacion implements OnInit {
 
-  private fb = inject(FormBuilder);
-  private route = inject(ActivatedRoute);
-  private solicitudService = inject(SolicitudService);
-  private servicioService = inject(ServicioService);
-  private detalleService = inject(DetalleSolicitudService);
-  private comprobanteService = inject(ComprobanteService);
+  private readonly fb = inject(FormBuilder);
+  private readonly route = inject(ActivatedRoute);
+  private readonly solicitudService = inject(SolicitudService);
+  private readonly servicioService = inject(ServicioService);
+  private readonly detalleService = inject(DetalleSolicitudService);
+  private readonly comprobanteService = inject(ComprobanteService);
 
   // El id viene de la URL: /solicitudes/:id/facturacion
 

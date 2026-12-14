@@ -19,11 +19,11 @@ import { RegistroMantenimiento } from '../../models/registro.model';
 })
 export class PanelTecnico implements OnInit {
 
-  private fb = inject(FormBuilder);
-  private authService = inject(AuthService);
-  private solicitudService = inject(SolicitudService);
-  private registroService = inject(RegistroService);
-  private router = inject(Router);
+  private readonly fb = inject(FormBuilder);
+  private readonly authService = inject(AuthService);
+  private readonly solicitudService = inject(SolicitudService);
+  private readonly registroService = inject(RegistroService);
+  private readonly router = inject(Router);
 
   usuario = this.authService.getUsuario();
 

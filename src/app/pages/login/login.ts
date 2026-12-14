@@ -19,9 +19,9 @@ import { AuthService } from '../../core/services/auth.service';
 })
 export class Login {
 
-  private fb = inject(FormBuilder);
-  private authService = inject(AuthService);
-  private router = inject(Router);
+  private readonly fb = inject(FormBuilder);
+  private readonly authService = inject(AuthService);
+  private readonly router = inject(Router);
 
   mostrarPassword = false;
   cargando = signal(false);

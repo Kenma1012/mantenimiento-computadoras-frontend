@@ -13,8 +13,8 @@ import { ClienteInfo } from '../../models/cliente.model';
 })
 export class Clientes implements OnInit {
 
-  private fb = inject(FormBuilder);
-  private clienteService = inject(ClienteService);
+  private readonly fb = inject(FormBuilder);
+  private readonly clienteService = inject(ClienteService);
 
   clientes = signal<ClienteInfo[]>([]);
   cargando = signal(false);

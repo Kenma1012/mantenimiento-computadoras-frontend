@@ -19,10 +19,10 @@ import { ClienteInfo } from '../../models/cliente.model';
 })
 export class Equipos implements OnInit {
 
-  private fb = inject(FormBuilder);
-  private equipoService = inject(EquipoService);
-  private clienteService = inject(ClienteService);
-  private categoriaService = inject(CategoriaService);
+  private readonly fb = inject(FormBuilder);
+  private readonly equipoService = inject(EquipoService);
+  private readonly clienteService = inject(ClienteService);
+  private readonly categoriaService = inject(CategoriaService);
 
   equipos = signal<Equipo[]>([]);
   clientes = signal<ClienteInfo[]>([]);

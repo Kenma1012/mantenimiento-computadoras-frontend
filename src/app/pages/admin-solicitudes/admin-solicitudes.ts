@@ -17,8 +17,8 @@ import { Tecnico } from '../../models/tecnico.model';
 })
 export class AdminSolicitudes implements OnInit {
 
-  private solicitudService = inject(SolicitudService);
-  private tecnicoService = inject(TecnicoService);
+  private readonly solicitudService = inject(SolicitudService);
+  private readonly tecnicoService = inject(TecnicoService);
 
   solicitudes = signal<Solicitud[]>([]);
   tecnicos = signal<Tecnico[]>([]);
@@ -125,7 +125,7 @@ export class AdminSolicitudes implements OnInit {
   }
 
   claseEstado(estado: string): string {
-    return 'estado-' + (estado || '').toLowerCase().replace(/_/g, '-');
+    return 'estado-' + (estado || '').toLowerCase().replaceAll('_', '-');
   }
 
 }

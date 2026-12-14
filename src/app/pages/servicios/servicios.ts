@@ -14,8 +14,8 @@ import { Servicio } from '../../models/servicio.model';
 })
 export class Servicios implements OnInit {
 
-  private fb = inject(FormBuilder);
-  private servicioService = inject(ServicioService);
+  private readonly fb = inject(FormBuilder);
+  private readonly servicioService = inject(ServicioService);
 
   servicios = signal<Servicio[]>([]);
   cargando = signal(false);
