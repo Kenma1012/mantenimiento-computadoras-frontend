@@ -9,9 +9,9 @@ import { Equipo, EquipoRequest } from '../../models/model';
 })
 export class EquipoService {
 
-  private http = inject(HttpClient);
+  private readonly http = inject(HttpClient);
 
-  private apiUrl = 'http://localhost:8080/api/equipos';
+  private readonly apiUrl = 'http://localhost:8080/api/equipos';
 
   // CLIENTE: sus propios equipos
   listarMisEquipos(): Observable<Equipo[]> {

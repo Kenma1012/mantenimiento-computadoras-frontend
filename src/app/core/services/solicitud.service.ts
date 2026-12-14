@@ -9,9 +9,9 @@ import { Solicitud, SolicitudRequest } from '../../models/solicitud.model';
 })
 export class SolicitudService {
 
-  private http = inject(HttpClient);
+  private readonly http = inject(HttpClient);
 
-  private apiUrl = 'http://localhost:8080/api/solicitudes';
+  private readonly apiUrl = 'http://localhost:8080/api/solicitudes';
 
   // ---------- CLIENTE ----------
 

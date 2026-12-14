@@ -9,9 +9,9 @@ import { Tecnico, TecnicoCrearRequest } from '../../models/tecnico.model';
 })
 export class TecnicoService {
 
-  private http = inject(HttpClient);
+  private readonly http = inject(HttpClient);
 
-  private apiUrl = 'http://localhost:8080/api/tecnicos';
+  private readonly apiUrl = 'http://localhost:8080/api/tecnicos';
 
   listar(): Observable<Tecnico[]> {
     return this.http.get<Tecnico[]>(this.apiUrl);

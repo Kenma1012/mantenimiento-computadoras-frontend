@@ -9,9 +9,9 @@ import { Servicio, ServicioRequest } from '../../models/servicio.model';
 })
 export class ServicioService {
 
-  private http = inject(HttpClient);
+  private readonly http = inject(HttpClient);
 
-  private apiUrl = 'http://localhost:8080/api/servicios';
+  private readonly apiUrl = 'http://localhost:8080/api/servicios';
 
   listar(): Observable<Servicio[]> {
     return this.http.get<Servicio[]>(this.apiUrl);

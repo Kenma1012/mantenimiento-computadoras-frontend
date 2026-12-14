@@ -9,9 +9,9 @@ import { Comprobante } from '../../models/facturacion.model';
 })
 export class ComprobanteService {
 
-  private http = inject(HttpClient);
+  private readonly http = inject(HttpClient);
 
-  private apiUrl = 'http://localhost:8080/api/comprobantes';
+  private readonly apiUrl = 'http://localhost:8080/api/comprobantes';
 
   // ADMIN: todos los comprobantes
   listarTodos(): Observable<Comprobante[]> {

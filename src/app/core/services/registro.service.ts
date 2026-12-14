@@ -12,9 +12,9 @@ import {
 })
 export class RegistroService {
 
-  private http = inject(HttpClient);
+  private readonly http = inject(HttpClient);
 
-  private apiUrl = 'http://localhost:8080/api/registros-mantenimiento';
+  private readonly apiUrl = 'http://localhost:8080/api/registros-mantenimiento';
 
   // TECNICO: registrar diagnóstico / trabajo realizado
   registrar(datos: RegistroMantenimientoRequest): Observable<RegistroMantenimiento> {

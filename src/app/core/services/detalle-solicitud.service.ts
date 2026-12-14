@@ -12,9 +12,9 @@ import {
 })
 export class DetalleSolicitudService {
 
-  private http = inject(HttpClient);
+  private readonly http = inject(HttpClient);
 
-  private apiUrl = 'http://localhost:8080/api/detalles-solicitud';
+  private readonly apiUrl = 'http://localhost:8080/api/detalles-solicitud';
 
   listarPorSolicitud(idSolicitud: number): Observable<DetalleSolicitud[]> {
     return this.http.get<DetalleSolicitud[]>(`${this.apiUrl}/solicitud/${idSolicitud}`);

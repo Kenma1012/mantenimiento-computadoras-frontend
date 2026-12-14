@@ -9,9 +9,9 @@ import { Categoria, CategoriaRequest } from '../../models/model';
 })
 export class CategoriaService {
 
-  private http = inject(HttpClient);
+  private readonly http = inject(HttpClient);
 
-  private apiUrl = 'http://localhost:8080/api/categorias-equipo';
+  private readonly apiUrl = 'http://localhost:8080/api/categorias-equipo';
 
   listar(): Observable<Categoria[]> {
     return this.http.get<Categoria[]>(this.apiUrl);

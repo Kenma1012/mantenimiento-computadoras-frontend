@@ -13,9 +13,9 @@ import {
 })
 export class ClienteService {
 
-  private http = inject(HttpClient);
+  private readonly http = inject(HttpClient);
 
-  private apiUrl = 'http://localhost:8080/api/clientes';
+  private readonly apiUrl = 'http://localhost:8080/api/clientes';
 
   // ADMIN: todos los clientes
   listar(): Observable<ClienteInfo[]> {
