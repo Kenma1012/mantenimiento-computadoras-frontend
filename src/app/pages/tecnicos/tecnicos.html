@@ -1,0 +1,98 @@
+<header class="adm-header">
+  <div>
+    <h1>Técnicos</h1>
+    <p>Registra a los técnicos que atenderán las solicitudes.</p>
+  </div>
+</header>
+
+<!-- FORMULARIO -->
+<form class="adm-card adm-form" [formGroup]="tecnicoForm" (ngSubmit)="registrar()">
+
+  <h3>Nuevo técnico</h3>
+
+  <div class="adm-form-grid">
+
+    <div class="adm-field">
+      <label for="nombres">Nombres</label>
+      <input id="nombres" type="text" formControlName="nombres" />
+      <small class="adm-field-error"
+        *ngIf="tecnicoForm.controls.nombres.touched && tecnicoForm.controls.nombres.invalid">
+        Los nombres son obligatorios.
+      </small>
+    </div>
+
+    <div class="adm-field">
+      <label for="apellidos">Apellidos</label>
+      <input id="apellidos" type="text" formControlName="apellidos" />
+      <small class="adm-field-error"
+        *ngIf="tecnicoForm.controls.apellidos.touched && tecnicoForm.controls.apellidos.invalid">
+        Los apellidos son obligatorios.
+      </small>
+    </div>
+
+
+    <div class="adm-field">
+      <label for="correo">Correo electrónico</label>
+      <input id="correo" type="email" formControlName="correo" autocomplete="off" />
+      <small class="adm-field-error"
+        *ngIf="tecnicoForm.controls.correo.touched && tecnicoForm.controls.correo.invalid">
+        Ingresa un correo válido.
+      </small>
+    </div>
+
+    <div class="adm-field">
+      <label for="password">Contraseña inicial</label>
+      <input id="password" type="password" formControlName="password" autocomplete="new-password" />
+      <small class="adm-field-error"
+        *ngIf="tecnicoForm.controls.password.touched && tecnicoForm.controls.password.invalid">
+        La contraseña debe tener al menos 6 caracteres.
+      </small>
+    </div>
+
+    <div class="adm-field adm-full">
+      <label for="especialidad">Especialidad (opcional)</label>
+      <input id="especialidad" type="text" formControlName="especialidad"
+             placeholder="Ej: Hardware, redes, laptops" />
+    </div>
+
+  </div>
+
+  <div class="adm-alert adm-alert-success" *ngIf="mensajeFormulario()">{{ mensajeFormulario() }}</div>
+  <div class="adm-alert adm-alert-error" *ngIf="errorFormulario()">{{ errorFormulario() }}</div>
+
+  <button type="submit" class="adm-btn" [disabled]="enviando()">
+    {{ enviando() ? 'Guardando...' : 'Registrar técnico' }}
+  </button>
+
+
+</form>
+
+<!-- LISTA -->
+<div class="adm-alert adm-alert-error" *ngIf="error()">{{ error() }}</div>
+
+<div class="adm-card" *ngIf="cargando()">Cargando técnicos...</div>
+
+<div class="adm-card" *ngIf="!cargando() && !error() && tecnicos().length === 0">
+  Aún no hay técnicos registrados.
+</div>
+
+<div class="adm-table-wrapper" *ngIf="!cargando() && tecnicos().length > 0">
+  <table class="adm-table">
+    <thead>
+      <tr>
+        <th>N°</th>
+        <th>Nombre</th>
+        <th>Correo</th>
+        <th>Especialidad</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let t of tecnicos()">
+        <td>{{ t.idTecnico }}</td>
+        <td>{{ t.nombres }} {{ t.apellidos }}</td>
+        <td>{{ t.correo }}</td>
+        <td>{{ t.especialidad || '—' }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,102 @@
+<header class="adm-header">
+  <div>
+    <h1>Clientes</h1>
+    <p>Registra a los clientes y consulta los ya existentes.</p>
+  </div>
+</header>
+
+<!-- FORMULARIO -->
+<form class="adm-card adm-form" [formGroup]="clienteForm" (ngSubmit)="registrar()">
+
+  <h3>Nuevo cliente</h3>
+
+  <div class="adm-form-grid">
+
+    <div class="adm-field">
+      <label for="nombres">Nombres</label>
+      <input id="nombres" type="text" formControlName="nombres" />
+      <small class="adm-field-error"
+        *ngIf="clienteForm.controls.nombres.touched && clienteForm.controls.nombres.invalid">
+        Los nombres son obligatorios.
+      </small>
+    </div>
+
+    <div class="adm-field">
+      <label for="apellidos">Apellidos</label>
+      <input id="apellidos" type="text" formControlName="apellidos" />
+      <small class="adm-field-error"
+        *ngIf="clienteForm.controls.apellidos.touched && clienteForm.controls.apellidos.invalid">
+        Los apellidos son obligatorios.
+      </small>
+    </div>
+
+    <div class="adm-field">
+      <label for="correo">Correo electrónico</label>
+      <input id="correo" type="email" formControlName="correo" autocomplete="off" />
+      <small class="adm-field-error"
+        *ngIf="clienteForm.controls.correo.touched && clienteForm.controls.correo.invalid">
+        Ingresa un correo válido.
+      </small>
+    </div>
+
+    <div class="adm-field">
+      <label for="password">Contraseña inicial</label>
+      <input id="password" type="password" formControlName="password" autocomplete="new-password" />
+      <small class="adm-field-error"
+        *ngIf="clienteForm.controls.password.touched && clienteForm.controls.password.invalid">
+        La contraseña debe tener al menos 8 caracteres.
+      </small>
+    </div>
+
+    <div class="adm-field">
+      <label for="telefono">Teléfono (opcional)</label>
+      <input id="telefono" type="text" formControlName="telefono" maxlength="15" />
+    </div>
+
+    <div class="adm-field">
+      <label for="direccion">Dirección (opcional)</label>
+      <input id="direccion" type="text" formControlName="direccion" />
+    </div>
+
+  </div>
+
+  <div class="adm-alert adm-alert-success" *ngIf="mensajeFormulario()">{{ mensajeFormulario() }}</div>
+  <div class="adm-alert adm-alert-error" *ngIf="errorFormulario()">{{ errorFormulario() }}</div>
+
+  <button type="submit" class="adm-btn" [disabled]="enviando()">
+    {{ enviando() ? 'Guardando...' : 'Registrar cliente' }}
+  </button>
+
+</form>
+
+<!-- LISTA -->
+<div class="adm-alert adm-alert-error" *ngIf="error()">{{ error() }}</div>
+
+<div class="adm-card" *ngIf="cargando()">Cargando clientes...</div>
+
+<div class="adm-card" *ngIf="!cargando() && !error() && clientes().length === 0">
+  Aún no hay clientes registrados.
+</div>
+
+<div class="adm-table-wrapper" *ngIf="!cargando() && clientes().length > 0">
+  <table class="adm-table">
+    <thead>
+      <tr>
+        <th>N°</th>
+        <th>Nombre</th>
+        <th>Correo</th>
+        <th>Teléfono</th>
+        <th>Dirección</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let c of clientes()">
+        <td>{{ c.idCliente }}</td>
+        <td>{{ c.nombres }} {{ c.apellidos }}</td>
+        <td>{{ c.correo }}</td>
+        <td>{{ c.telefono || '—' }}</td>
+        <td>{{ c.direccion || '—' }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

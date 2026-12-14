@@ -1,0 +1,135 @@
+<header class="adm-header">
+  <div>
+    <h1>Servicios y comprobante</h1>
+    <p *ngIf="solicitud() as s">
+      Solicitud N° {{ s.idSolicitud }} — {{ s.titulo }} ({{ s.nombreCliente }},
+      {{ s.marcaEquipo }} {{ s.modeloEquipo }})
+    </p>
+  </div>
+  <a routerLink="/solicitudes" class="adm-btn adm-btn-secondary"
+     style="text-decoration: none; display: inline-block;">← Volver</a>
+</header>
+
+<div class="adm-alert adm-alert-success" *ngIf="mensaje()">{{ mensaje() }}</div>
+<div class="adm-alert adm-alert-error" *ngIf="error()">{{ error() }}</div>
+
+<div class="adm-card" *ngIf="cargando()">Cargando...</div>
+
+<ng-container *ngIf="!cargando() && solicitud()">
+
+  <!-- AGREGAR SERVICIO -->
+  <form class="adm-card adm-form" *ngIf="puedeEditar()"
+        [formGroup]="servicioForm" (ngSubmit)="agregarServicio()">
+
+    <h3>Agregar servicio</h3>
+
+    <div class="adm-form-grid">
+
+      <div class="adm-field">
+        <label for="idServicio">Servicio</label>
+        <select id="idServicio" formControlName="idServicio">
+          <option [ngValue]="null">— Selecciona un servicio —</option>
+          <option *ngFor="let sv of servicios()" [ngValue]="sv.idServicio">
+            {{ sv.nombre }} — S/ {{ sv.precio | number:'1.2-2' }}
+          </option>
+        </select>
+        <small class="adm-field-error"
+          *ngIf="servicioForm.controls.idServicio.touched && servicioForm.controls.idServicio.invalid">
+          Debes seleccionar un servicio.
+        </small>
+      </div>
+
+      <div class="adm-field">
+        <label for="cantidad">Cantidad</label>
+        <input id="cantidad" type="number" min="1" formControlName="cantidad" />
+        <small class="adm-field-error"
+          *ngIf="servicioForm.controls.cantidad.touched && servicioForm.controls.cantidad.invalid">
+          La cantidad debe ser al menos 1.
+        </small>
+      </div>
+
+    </div>
+
+    <button type="submit" class="adm-btn" [disabled]="agregando()">
+      {{ agregando() ? 'Agregando...' : 'Agregar servicio' }}
+    </button>
+  </form>
+
+  <div class="adm-alert adm-alert-error" *ngIf="servicios().length === 0 && puedeEditar()">
+    No hay servicios activos registrados. Crea servicios antes de facturar.
+  </div>
+
+  <!-- SERVICIOS DE LA SOLICITUD -->
+  <div class="adm-card" *ngIf="detalles().length === 0">
+    Esta solicitud aún no tiene servicios.
+  </div>
+
+  <div class="adm-table-wrapper" *ngIf="detalles().length > 0">
+    <table class="adm-table">
+      <thead>
+        <tr>
+          <th>Servicio</th>
+          <th>Cantidad</th>
+          <th>Precio unitario</th>
+          <th>Subtotal</th>
+          <th *ngIf="puedeEditar()"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let d of detalles()">
+          <td>{{ d.nombreServicio }}</td>
+          <td>{{ d.cantidad }}</td>
+          <td>S/ {{ d.precioUnitario | number:'1.2-2' }}</td>
+          <td>S/ {{ d.subtotal | number:'1.2-2' }}</td>
+          <td *ngIf="puedeEditar()">
+            <button type="button" class="adm-btn adm-btn-secondary"
+                    (click)="eliminarDetalle(d)">Quitar</button>
+          </td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="3"><strong>Suma de servicios</strong></td>
+          <td><strong>S/ {{ subtotalServicios() | number:'1.2-2' }}</strong></td>
+          <td *ngIf="puedeEditar()"></td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <!-- EMITIR COMPROBANTE -->
+  <div class="adm-card adm-form" *ngIf="puedeEditar()">
+    <h3>Emitir comprobante</h3>
+
+    <div class="adm-field">
+      <label for="tipo">Tipo de comprobante</label>
+      <select id="tipo" [formControl]="tipoComprobante">
+        <option value="BOLETA">Boleta</option>
+        <option value="FACTURA">Factura (el cliente debe tener RUC)</option>
+      </select>
+    </div>
+
+    <button type="button" class="adm-btn"
+            [disabled]="emitiendo() || detalles().length === 0"
+            (click)="emitir()">
+      {{ emitiendo() ? 'Emitiendo...' : 'Emitir comprobante' }}
+    </button>
+  </div>
+
+  <!-- COMPROBANTE VIGENTE -->
+  <div class="adm-card" *ngIf="comprobante() as c">
+    <h3>Comprobante emitido</h3>
+
+    <p><strong>{{ c.tipoComprobante }} {{ c.serie }}-{{ c.numero }}</strong></p>
+    <p>Fecha: {{ c.fechaEmision | date:'dd/MM/yyyy HH:mm' }}</p>
+    <p>Subtotal: S/ {{ c.subtotal | number:'1.2-2' }}</p>
+    <p>IGV: S/ {{ c.igv | number:'1.2-2' }}</p>
+    <p><strong>Total: S/ {{ c.total | number:'1.2-2' }}</strong></p>
+
+    <div class="adm-inline">
+      <button type="button" class="adm-btn" (click)="descargarPdf()">Descargar PDF</button>
+      <button type="button" class="adm-btn adm-btn-secondary" (click)="anular()">Anular</button>
+    </div>
+  </div>
+
+</ng-container>

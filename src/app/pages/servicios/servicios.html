@@ -1,0 +1,88 @@
+<header class="adm-header">
+  <div>
+    <h1>Servicios</h1>
+    <p>Define los servicios y precios que se pueden facturar en las solicitudes.</p>
+  </div>
+</header>
+
+<!-- FORMULARIO -->
+<form class="adm-card adm-form" [formGroup]="servicioForm" (ngSubmit)="registrar()">
+
+  <h3>Nuevo servicio</h3>
+
+  <div class="adm-form-grid">
+
+    <div class="adm-field">
+      <label for="nombre">Nombre</label>
+      <input id="nombre" type="text" formControlName="nombre"
+             placeholder="Ej: Formateo e instalación de Windows" />
+      <small class="adm-field-error"
+        *ngIf="servicioForm.controls.nombre.touched && servicioForm.controls.nombre.invalid">
+        El nombre es obligatorio.
+      </small>
+    </div>
+
+    <div class="adm-field">
+      <label for="precio">Precio (S/)</label>
+      <input id="precio" type="number" step="0.01" min="0" formControlName="precio" />
+      <small class="adm-field-error"
+        *ngIf="servicioForm.controls.precio.touched && servicioForm.controls.precio.invalid">
+        Ingresa un precio mayor que cero.
+      </small>
+    </div>
+
+    <div class="adm-field adm-full">
+      <label for="descripcion">Descripción (opcional)</label>
+      <input id="descripcion" type="text" formControlName="descripcion" />
+    </div>
+
+  </div>
+
+  <div class="adm-alert adm-alert-success" *ngIf="mensajeFormulario()">{{ mensajeFormulario() }}</div>
+  <div class="adm-alert adm-alert-error" *ngIf="errorFormulario()">{{ errorFormulario() }}</div>
+
+  <button type="submit" class="adm-btn" [disabled]="enviando()">
+    {{ enviando() ? 'Guardando...' : 'Registrar servicio' }}
+  </button>
+
+</form>
+
+<!-- LISTA -->
+<div class="adm-alert adm-alert-error" *ngIf="error()">{{ error() }}</div>
+
+<div class="adm-card" *ngIf="cargando()">Cargando servicios...</div>
+
+<div class="adm-card" *ngIf="!cargando() && !error() && servicios().length === 0">
+  Aún no hay servicios registrados.
+</div>
+
+<div class="adm-table-wrapper" *ngIf="!cargando() && servicios().length > 0">
+  <table class="adm-table">
+    <thead>
+      <tr>
+        <th>N°</th>
+        <th>Nombre</th>
+        <th>Descripción</th>
+        <th>Precio</th>
+        <th>Estado</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let s of servicios()">
+        <td>{{ s.idServicio }}</td>
+        <td>{{ s.nombre }}</td>
+        <td>{{ s.descripcion || '—' }}</td>
+        <td>S/ {{ s.precio | number:'1.2-2' }}</td>
+        <td>{{ s.activo ? 'Activo' : 'Inactivo' }}</td>
+        <td>
+          <button type="button" class="adm-btn adm-btn-secondary"
+                  [disabled]="cambiando() === s.idServicio"
+                  (click)="alternarActivo(s)">
+            {{ s.activo ? 'Desactivar' : 'Activar' }}
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

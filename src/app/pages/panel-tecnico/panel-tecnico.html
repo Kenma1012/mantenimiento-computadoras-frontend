@@ -1,0 +1,179 @@
+<div class="panel">
+
+  <header class="encabezado">
+    <div>
+      <h1>Panel del técnico</h1>
+      <p>
+        Bienvenido, {{ usuario?.nombres }} {{ usuario?.apellidos }}
+      </p>
+    </div>
+
+    <button class="btn-salir" (click)="cerrarSesion()">
+      Cerrar sesión
+    </button>
+  </header>
+
+  <main class="contenido">
+
+    <div class="titulo-seccion">
+      <div>
+        <h2>Mis solicitudes asignadas</h2>
+        <p>Consulta y administra los trabajos asignados a tu cuenta.</p>
+      </div>
+
+      <button class="btn-actualizar" (click)="cargarSolicitudes()">
+        Actualizar
+      </button>
+    </div>
+
+    <div *ngIf="cargando()" class="mensaje">
+      Cargando tus solicitudes...
+    </div>
+
+
+    <div *ngIf="error()" class="alerta-error">
+      {{ error() }}
+    </div>
+
+    <div *ngIf="mensaje()" class="alerta-exito">
+      {{ mensaje() }}
+    </div>
+
+    <div
+      *ngIf="!cargando() && solicitudes().length === 0 && !error()"
+      class="vacio">
+      <h3>No tienes solicitudes asignadas</h3>
+      <p>Cuando el administrador te asigne un trabajo, aparecerá aquí.</p>
+    </div>
+
+    <section class="lista-solicitudes">
+
+      <article
+        class="solicitud"
+        *ngFor="let solicitud of solicitudes()">
+
+        <div class="solicitud-cabecera">
+          <h3>{{ solicitud.titulo }}</h3>
+
+          <span
+            class="estado"
+            [class.asignado]="solicitud.estado === 'ASIGNADO'"
+            [class.proceso]="solicitud.estado === 'EN_PROCESO'"
+            [class.finalizado]="solicitud.estado === 'FINALIZADO'">
+            {{ solicitud.estado }}
+          </span>
+        </div>
+
+
+        <div class="datos">
+          <p>
+            <strong>Cliente:</strong>
+            {{ solicitud.nombreCliente }}
+          </p>
+
+          <p>
+            <strong>Equipo:</strong>
+            {{ solicitud.marcaEquipo }} {{ solicitud.modeloEquipo }}
+          </p>
+
+          <p>
+            <strong>Descripción:</strong>
+            {{ solicitud.descripcion }}
+          </p>
+
+          <p>
+            <strong>Prioridad:</strong>
+            {{ solicitud.prioridad }}
+          </p>
+
+          <p>
+            <strong>Fecha de solicitud:</strong>
+            {{ solicitud.fechaSolicitud | date:'dd/MM/yyyy HH:mm' }}
+          </p>
+
+          <p *ngIf="solicitud.fechaAsignacion">
+            <strong>Fecha de asignación:</strong>
+            {{ solicitud.fechaAsignacion | date:'dd/MM/yyyy HH:mm' }}
+          </p>
+        </div>
+
+
+        <!-- ASIGNADO: botón para iniciar -->
+        <button
+          *ngIf="solicitud.estado === 'ASIGNADO'"
+          class="btn-iniciar"
+          [disabled]="iniciando() === solicitud.idSolicitud"
+          (click)="iniciarSolicitud(solicitud.idSolicitud)">
+
+          {{
+            iniciando() === solicitud.idSolicitud
+              ? 'Iniciando...'
+              : 'Iniciar mantenimiento'
+          }}
+        </button>
+
+        <!-- EN_PROCESO: diagnóstico y finalizar -->
+        <div *ngIf="solicitud.estado === 'EN_PROCESO'">
+
+          <div class="registro-lista" *ngIf="registrosDe(solicitud.idSolicitud).length > 0">
+            <strong>Diagnósticos registrados:</strong>
+            <p *ngFor="let r of registrosDe(solicitud.idSolicitud)">
+              • {{ r.diagnostico }}
+              <small>({{ r.fechaRegistro | date:'dd/MM/yyyy HH:mm' }})</small>
+            </p>
+          </div>
+
+          <div class="acciones">
+            <button class="btn-iniciar" type="button"
+                    (click)="alternarFormulario(solicitud.idSolicitud)">
+              {{ formAbierto() === solicitud.idSolicitud ? 'Cancelar' : 'Registrar diagnóstico' }}
+            </button>
+
+
+            <button class="adm-btn adm-btn-secondary" type="button"
+                    [disabled]="finalizando() === solicitud.idSolicitud"
+                    (click)="finalizarSolicitud(solicitud.idSolicitud)">
+              {{ finalizando() === solicitud.idSolicitud ? 'Finalizando...' : 'Finalizar solicitud' }}
+            </button>
+          </div>
+
+          <form class="registro-form"
+                *ngIf="formAbierto() === solicitud.idSolicitud"
+                [formGroup]="registroForm"
+                (ngSubmit)="guardarRegistro(solicitud.idSolicitud)">
+
+            <div class="adm-field">
+              <label for="diagnostico">Diagnóstico</label>
+              <textarea id="diagnostico" rows="3" formControlName="diagnostico"></textarea>
+              <small class="adm-field-error"
+                *ngIf="registroForm.controls.diagnostico.touched && registroForm.controls.diagnostico.invalid">
+                El diagnóstico es obligatorio.
+              </small>
+            </div>
+
+            <div class="adm-field">
+              <label for="trabajoRealizado">Trabajo realizado (opcional)</label>
+              <textarea id="trabajoRealizado" rows="3" formControlName="trabajoRealizado"></textarea>
+            </div>
+
+            <div class="adm-field">
+              <label for="recomendaciones">Recomendaciones (opcional)</label>
+              <textarea id="recomendaciones" rows="2" formControlName="recomendaciones"></textarea>
+            </div>
+
+            <div class="adm-alert adm-alert-error" *ngIf="errorRegistro()">{{ errorRegistro() }}</div>
+
+
+            <button type="submit" class="adm-btn" [disabled]="guardando()">
+              {{ guardando() ? 'Guardando...' : 'Guardar diagnóstico' }}
+            </button>
+          </form>
+
+        </div>
+
+      </article>
+
+    </section>
+
+  </main>
+</div>

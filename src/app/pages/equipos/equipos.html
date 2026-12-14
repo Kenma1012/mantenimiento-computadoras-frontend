@@ -1,0 +1,167 @@
+<header class="adm-header">
+  <div>
+    <h1>Equipos</h1>
+    <p>Registra los equipos de los clientes para que puedan solicitar mantenimiento.</p>
+  </div>
+</header>
+
+<!-- FORMULARIO -->
+<form class="adm-card adm-form" [formGroup]="equipoForm" (ngSubmit)="registrar()">
+
+  <h3>Nuevo equipo</h3>
+
+  <div class="adm-form-grid">
+
+    <div class="adm-field">
+      <label for="idCliente">Cliente</label>
+      <select id="idCliente" formControlName="idCliente">
+        <option [ngValue]="null">— Selecciona un cliente —</option>
+        <option *ngFor="let c of clientes()" [ngValue]="c.idCliente">
+          {{ c.nombres }} {{ c.apellidos }} ({{ c.correo }})
+        </option>
+      </select>
+      <small class="adm-field-error"
+        *ngIf="equipoForm.controls.idCliente.touched && equipoForm.controls.idCliente.invalid">
+        Debes seleccionar un cliente.
+      </small>
+    </div>
+
+    <div class="adm-field">
+      <label for="idCategoria">Categoría</label>
+      <select id="idCategoria" formControlName="idCategoria">
+        <option [ngValue]="null">— Selecciona una categoría —</option>
+
+        <option *ngFor="let cat of categorias()" [ngValue]="cat.idCategoria">
+          {{ cat.nombre }}
+        </option>
+      </select>
+      <small class="adm-field-error"
+        *ngIf="equipoForm.controls.idCategoria.touched && equipoForm.controls.idCategoria.invalid">
+        Debes seleccionar una categoría.
+      </small>
+      <button type="button" class="adm-btn adm-btn-secondary"
+              (click)="mostrarCategoria.set(!mostrarCategoria())">
+        {{ mostrarCategoria() ? 'Cancelar' : '+ Nueva categoría' }}
+      </button>
+    </div>
+
+    <div class="adm-field">
+      <label for="marca">Marca</label>
+      <input id="marca" type="text" formControlName="marca" placeholder="Ej: HP, Lenovo, Dell" />
+      <small class="adm-field-error"
+        *ngIf="equipoForm.controls.marca.touched && equipoForm.controls.marca.invalid">
+        La marca es obligatoria.
+      </small>
+    </div>
+
+    <div class="adm-field">
+      <label for="modelo">Modelo</label>
+      <input id="modelo" type="text" formControlName="modelo" />
+      <small class="adm-field-error"
+        *ngIf="equipoForm.controls.modelo.touched && equipoForm.controls.modelo.invalid">
+        El modelo es obligatorio.
+      </small>
+    </div>
+
+
+    <div class="adm-field adm-full">
+      <label for="numeroSerie">Número de serie (opcional)</label>
+      <input id="numeroSerie" type="text" formControlName="numeroSerie" />
+    </div>
+
+  </div>
+
+  <div class="adm-alert adm-alert-success" *ngIf="mensajeFormulario()">{{ mensajeFormulario() }}</div>
+  <div class="adm-alert adm-alert-error" *ngIf="errorFormulario()">{{ errorFormulario() }}</div>
+
+  <button type="submit" class="adm-btn" [disabled]="enviando()">
+    {{ enviando() ? 'Guardando...' : 'Registrar equipo' }}
+  </button>
+
+</form>
+
+<!-- MINI FORMULARIO DE CATEGORÍA -->
+<form class="adm-card adm-form" *ngIf="mostrarCategoria()"
+      [formGroup]="categoriaForm" (ngSubmit)="crearCategoria()">
+
+  <h3>Nueva categoría</h3>
+
+  <div class="adm-form-grid">
+    <div class="adm-field">
+      <label for="catNombre">Nombre</label>
+      <input id="catNombre" type="text" formControlName="nombre" placeholder="Ej: Laptop" />
+      <small class="adm-field-error"
+        *ngIf="categoriaForm.controls.nombre.touched && categoriaForm.controls.nombre.invalid">
+        El nombre es obligatorio.
+      </small>
+    </div>
+
+
+    <div class="adm-field">
+      <label for="catDescripcion">Descripción (opcional)</label>
+      <input id="catDescripcion" type="text" formControlName="descripcion" />
+    </div>
+  </div>
+
+  <div class="adm-alert adm-alert-error" *ngIf="errorCategoria()">{{ errorCategoria() }}</div>
+
+  <button type="submit" class="adm-btn" [disabled]="enviandoCategoria()">
+    {{ enviandoCategoria() ? 'Guardando...' : 'Crear categoría' }}
+  </button>
+
+</form>
+
+<!-- CATEGORÍAS REGISTRADAS (visible al pulsar "+ Nueva categoría") -->
+<div class="adm-card" *ngIf="mostrarCategoria()">
+  <h3>Categorías registradas</h3>
+
+  <p *ngIf="categorias().length === 0">Aún no hay categorías.</p>
+
+  <div class="adm-inline"
+       *ngFor="let cat of categorias()"
+       style="justify-content: space-between; margin-bottom: 8px;">
+    <span>{{ cat.nombre }}</span>
+    <button type="button" class="adm-btn adm-btn-secondary"
+            (click)="eliminarCategoria(cat)">
+      Eliminar
+    </button>
+  </div>
+</div>
+
+
+<!-- LISTA -->
+<div class="adm-alert adm-alert-error" *ngIf="error()">{{ error() }}</div>
+
+<div class="adm-card" *ngIf="cargando()">Cargando equipos...</div>
+
+<div class="adm-card" *ngIf="!cargando() && !error() && equipos().length === 0">
+  Aún no hay equipos registrados.
+</div>
+
+<div class="adm-alert adm-alert-error" *ngIf="errorCategoria()">{{ errorCategoria() }}</div>
+
+<div class="adm-table-wrapper" *ngIf="!cargando() && equipos().length > 0">
+  <table class="adm-table">
+    <thead>
+      <tr>
+        <th>N°</th>
+        <th>Cliente</th>
+        <th>Categoría</th>
+        <th>Marca</th>
+        <th>Modelo</th>
+
+        <th>N° de serie</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let e of equipos()">
+        <td>{{ e.idEquipo }}</td>
+        <td>{{ e.nombreCliente }}</td>
+        <td>{{ e.nombreCategoria }}</td>
+        <td>{{ e.marca }}</td>
+        <td>{{ e.modelo }}</td>
+        <td>{{ e.numeroSerie || '—' }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

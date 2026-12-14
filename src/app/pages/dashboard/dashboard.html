@@ -1,0 +1,157 @@
+<!-- ENCABEZADO -->
+<header class="topbar">
+  <div>
+    <h1>Inicio</h1>
+    <p>Bienvenido al sistema de gestión de mantenimiento.</p>
+  </div>
+</header>
+
+<!-- BIENVENIDA -->
+<section class="welcome-section">
+  <div>
+    <h2>¡Hola, {{ usuario?.nombres || 'bienvenido' }}!</h2>
+    <p>Este es el resumen general de tu sistema.</p>
+  </div>
+
+  <div class="welcome-icon">💻</div>
+</section>
+
+<!-- ERROR -->
+
+<div class="dash-error" *ngIf="error()">
+  {{ error() }}
+  <button type="button" (click)="cargar()">Reintentar</button>
+</div>
+
+<!-- INDICADORES -->
+<section class="stats-grid">
+
+  <article class="stat-card">
+    <div class="stat-icon blue">♙</div>
+    <div>
+      <span>Total de clientes</span>
+      <h3>{{ cargando() ? '…' : totalClientes() }}</h3>
+      <small>Clientes registrados</small>
+    </div>
+  </article>
+
+  <article class="stat-card">
+    <div class="stat-icon purple">▣</div>
+    <div>
+      <span>Equipos registrados</span>
+      <h3>{{ cargando() ? '…' : totalEquipos() }}</h3>
+      <small>Equipos en el sistema</small>
+    </div>
+  </article>
+
+  <article class="stat-card">
+    <div class="stat-icon orange">☷</div>
+    <div>
+      <span>Solicitudes pendientes</span>
+      <h3>{{ cargando() ? '…' : pendientes() }}</h3>
+      <small>Por atender</small>
+
+    </div>
+  </article>
+
+  <article class="stat-card">
+    <div class="stat-icon green">🔧</div>
+    <div>
+      <span>En mantenimiento</span>
+      <h3>{{ cargando() ? '…' : enProceso() }}</h3>
+      <small>Servicios en proceso</small>
+    </div>
+  </article>
+
+</section>
+
+<!-- SOLICITUDES RECIENTES -->
+<section class="content-card">
+
+  <div class="card-header">
+    <div>
+      <h2>Solicitudes recientes</h2>
+      <p>Resumen de las últimas solicitudes de mantenimiento.</p>
+    </div>
+
+    <a class="view-button" routerLink="/solicitudes">
+      Ver todas
+    </a>
+  </div>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+
+          <th>N.º</th>
+          <th>Cliente</th>
+          <th>Equipo</th>
+          <th>Fecha</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngIf="!cargando() && recientes().length === 0">
+          <td colspan="5" class="empty-message">
+            Aún no hay solicitudes para mostrar.
+          </td>
+        </tr>
+
+        <tr *ngFor="let s of recientes()">
+          <td>{{ s.idSolicitud }}</td>
+          <td>{{ s.nombreCliente }}</td>
+          <td>{{ s.marcaEquipo }} {{ s.modeloEquipo }}</td>
+          <td>{{ s.fechaSolicitud | date:'dd/MM/yyyy HH:mm' }}</td>
+          <td>
+            <span class="estado-badge" [ngClass]="claseEstado(s.estado)">
+              {{ s.estado }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</section>
+
+
+<!-- ACCESOS RÁPIDOS -->
+<section class="quick-access">
+
+  <h2>Accesos rápidos</h2>
+
+  <div class="quick-grid">
+
+    <a class="quick-card" routerLink="/clientes">
+      <div class="quick-icon blue">♙</div>
+      <div>
+        <h3>Clientes</h3>
+        <p>Gestionar clientes</p>
+      </div>
+      <span>→</span>
+    </a>
+
+    <a class="quick-card" routerLink="/equipos">
+      <div class="quick-icon purple">▣</div>
+      <div>
+        <h3>Equipos</h3>
+        <p>Registrar computadoras</p>
+      </div>
+      <span>→</span>
+    </a>
+
+    <a class="quick-card" routerLink="/solicitudes">
+      <div class="quick-icon orange">☷</div>
+      <div>
+        <h3>Solicitudes</h3>
+        <p>Administrar solicitudes</p>
+      </div>
+      <span>→</span>
+
+    </a>
+
+  </div>
+
+</section>

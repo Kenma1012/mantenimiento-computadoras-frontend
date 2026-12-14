@@ -1,0 +1,90 @@
+<header class="adm-header">
+  <div>
+    <h1>Solicitudes de mantenimiento</h1>
+    <p>Revisa las solicitudes de los clientes, asigna un técnico y factura las finalizadas.</p>
+  </div>
+</header>
+
+<div class="adm-alert adm-alert-success" *ngIf="mensaje()">{{ mensaje() }}</div>
+<div class="adm-alert adm-alert-error" *ngIf="error()">{{ error() }}</div>
+
+<div class="adm-toolbar">
+  <label for="filtro">Estado</label>
+  <select id="filtro" (change)="cambiarFiltro($event)">
+    <option *ngFor="let e of estados" [value]="e">{{ e }}</option>
+  </select>
+
+  <button type="button" class="adm-btn adm-btn-secondary" (click)="cargar()">
+    Actualizar
+  </button>
+</div>
+
+<div class="adm-card" *ngIf="cargando()">Cargando solicitudes...</div>
+
+<div class="adm-card" *ngIf="!cargando() && solicitudesFiltradas().length === 0">
+  No hay solicitudes para mostrar.
+</div>
+
+<div class="adm-table-wrapper" *ngIf="!cargando() && solicitudesFiltradas().length > 0">
+  <table class="adm-table">
+    <thead>
+      <tr>
+        <th>N°</th>
+
+        <th>Cliente</th>
+        <th>Equipo</th>
+        <th>Título</th>
+        <th>Prioridad</th>
+        <th>Estado</th>
+        <th>Técnico</th>
+        <th>Fecha</th>
+        <th>Asignar</th>
+        <th>Facturación</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let s of solicitudesFiltradas()">
+        <td>{{ s.idSolicitud }}</td>
+        <td>{{ s.nombreCliente }}</td>
+        <td>{{ s.marcaEquipo }} {{ s.modeloEquipo }}</td>
+        <td>{{ s.titulo }}</td>
+        <td>{{ s.prioridad }}</td>
+        <td>
+          <span class="adm-badge" [ngClass]="claseEstado(s.estado)">{{ s.estado }}</span>
+        </td>
+        <td>{{ s.nombreTecnico || 'Sin asignar' }}</td>
+        <td>{{ s.fechaSolicitud | date:'dd/MM/yyyy HH:mm' }}</td>
+        <td>
+          <div class="adm-inline" *ngIf="puedeAsignar(s)">
+            <select (change)="seleccionarTecnico(s.idSolicitud, $event)">
+              <option value="0">Seleccionar técnico</option>
+              <option *ngFor="let t of tecnicos()" [value]="t.idTecnico">
+                {{ t.nombres }} {{ t.apellidos }}
+              </option>
+            </select>
+
+
+            <button
+              type="button"
+              class="adm-btn"
+              [disabled]="asignando() === s.idSolicitud"
+              (click)="asignar(s)">
+              {{ asignando() === s.idSolicitud ? '...' : 'Asignar' }}
+            </button>
+          </div>
+
+          <span *ngIf="!puedeAsignar(s)">—</span>
+        </td>
+        <td>
+          <a *ngIf="s.estado === 'FINALIZADO'"
+             class="adm-btn"
+             style="text-decoration: none; display: inline-block;"
+             [routerLink]="['/solicitudes', s.idSolicitud, 'facturacion']">
+            Servicios y comprobante
+          </a>
+          <span *ngIf="s.estado !== 'FINALIZADO'">—</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

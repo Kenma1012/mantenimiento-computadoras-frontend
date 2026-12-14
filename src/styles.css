@@ -1,0 +1,195 @@
+/* Estilos globales compartidos por las pantallas del administrador.
+   Todas las clases empiezan con "adm-" para no chocar con otras pantallas. */
+
+.adm-header {
+  margin-bottom: 24px;
+}
+
+.adm-header h1 {
+  margin: 0 0 6px;
+  font-size: 24px;
+}
+
+.adm-header p {
+  margin: 0;
+  color: #8492a6;
+  font-size: 13px;
+}
+
+.adm-card {
+  margin-bottom: 20px;
+  padding: 20px 23px;
+  border: 1px solid #e7edf5;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 3px 12px rgba(20, 45, 80, 0.03);
+  font-size: 13px;
+}
+
+.adm-form h3 {
+  margin: 0 0 18px;
+  font-size: 16px;
+}
+
+.adm-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.adm-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.adm-full {
+  grid-column: 1 / -1;
+}
+
+.adm-field label,
+.adm-toolbar label {
+  color: #5b6b82;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.adm-field input,
+.adm-field select,
+.adm-field textarea,
+.adm-toolbar select,
+.adm-inline select {
+  padding: 10px 12px;
+  border: 1px solid #d5dfec;
+  border-radius: 8px;
+  background: #fbfdff;
+  color: #1b2b43;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.adm-field input:focus,
+.adm-field select:focus,
+.adm-toolbar select:focus,
+.adm-inline select:focus {
+  outline: none;
+  border-color: #246fc5;
+  box-shadow: 0 0 0 3px rgba(36, 111, 197, 0.12);
+}
+
+.adm-field-error {
+  color: #c0392b;
+  font-size: 11px;
+}
+
+.adm-alert {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.adm-alert-success {
+  border: 1px solid #bfe3cb;
+  background: #eaf8ef;
+  color: #1e7a41;
+}
+
+.adm-alert-error {
+  border: 1px solid #f3c4bf;
+  background: #fdeeed;
+  color: #b03a2e;
+}
+
+.adm-btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #246fc5;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.adm-btn:hover:not(:disabled) {
+  background: #0c4c96;
+}
+
+.adm-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.adm-btn-secondary {
+  background: #e8eff9;
+  color: #246fc5;
+}
+
+.adm-btn-secondary:hover:not(:disabled) {
+  background: #d6e4f7;
+}
+
+.adm-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.adm-inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.adm-table-wrapper {
+  overflow-x: auto;
+  border: 1px solid #e7edf5;
+  border-radius: 12px;
+  background: white;
+}
+
+.adm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.adm-table th {
+  padding: 13px 14px;
+  background: #f4f7fc;
+  color: #5b6b82;
+  text-align: left;
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+}
+
+.adm-table td {
+  padding: 13px 14px;
+  border-top: 1px solid #eef2f8;
+  color: #1b2b43;
+}
+
+.adm-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: #eef2f8;
+  color: #5b6b82;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.estado-pendiente { background: #fff4e0; color: #b9770e; }
+.estado-asignado { background: #e3f0ff; color: #246fc5; }
+.estado-en-proceso { background: #efe6fb; color: #7a3fc0; }
+.estado-finalizado { background: #eaf8ef; color: #1e7a41; }
+.estado-cancelado { background: #fdeeed; color: #b03a2e; }
+
+@media (max-width: 800px) {
+  .adm-form-grid {
+    grid-template-columns: 1fr;
+  }
+}

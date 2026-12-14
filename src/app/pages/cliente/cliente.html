@@ -1,0 +1,590 @@
+<div class="cliente-layout">
+
+  <!-- MENÚ LATERAL -->
+  <aside class="sidebar">
+
+    <div class="sidebar-brand">
+      <div class="brand-icon">⚙</div>
+      <div>
+        <h2>Mantenimiento</h2>
+        <span>Computadoras</span>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <span class="section-title">MI ESPACIO</span>
+
+      <nav class="sidebar-menu">
+        <a href="#inicio" class="menu-item active">
+          <span>▦</span>
+          Inicio
+        </a>
+
+        <a href="#mis-equipos" class="menu-item">
+          <span>💻</span>
+          Mis equipos
+        </a>
+
+        <a href="#solicitudes" class="menu-item">
+          <span>☷</span>
+          Solicitudes
+        </a>
+
+        <a href="#mis-comprobantes" class="menu-item">
+          <span>▧</span>
+          Mis comprobantes
+        </a>
+
+        <a href="#facturacion" class="menu-item">
+          <span>✎</span>
+          Datos de facturación
+        </a>
+      </nav>
+    </div>
+
+    <div class="sidebar-bottom">
+      <button class="logout-button" (click)="cerrarSesion()">
+        <span>⇥</span>
+        Cerrar sesión
+      </button>
+    </div>
+
+  </aside>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="main-content">
+
+        <!-- CABECERA -->
+    <header class="topbar">
+      <div class="breadcrumb">
+        <span>Mi espacio</span>
+        <span>/</span>
+        <strong>Inicio</strong>
+      </div>
+
+      <app-menu-usuario />
+    </header>
+    
+    <!-- BIENVENIDA -->
+    <section class="welcome-section" id="inicio">
+      <div>
+        <span class="welcome-label">PANEL DEL CLIENTE</span>
+
+        <h1>¡Hola, {{ usuario?.nombres }}!</h1>
+
+        <p>
+          Bienvenido a tu espacio de mantenimiento.
+          Aquí puedes administrar tus equipos y consultar tus servicios.
+        </p>
+      </div>
+
+      <div class="welcome-icon">💻</div>
+    </section>
+
+    <!-- TARJETAS PRINCIPALES -->
+    <section class="section-container">
+
+      <div class="section-heading">
+        <div>
+          <h2>¿Qué deseas hacer?</h2>
+          <p>Accede rápidamente a las opciones de tu cuenta.</p>
+        </div>
+      </div>
+
+      <div class="options-grid">
+
+        <!-- EQUIPOS -->
+        <article class="option-card">
+          <div class="option-icon icon-blue">💻</div>
+
+          <span class="option-label">MIS EQUIPOS</span>
+
+          <h3>Consultar mis equipos</h3>
+
+          <p>
+            Revisa las computadoras que tienes registradas
+            en el sistema y sus características.
+          </p>
+
+          <a href="#mis-equipos" class="option-link">
+            Ver mis equipos
+            <span>→</span>
+          </a>
+        </article>
+
+        <!-- SOLICITUDES -->
+        <article class="option-card">
+          <div class="option-icon icon-orange">🔧</div>
+
+          <span class="option-label">MANTENIMIENTO</span>
+
+          <h3>Solicitudes de mantenimiento</h3>
+
+          <p>
+            Registra una nueva solicitud de mantenimiento
+            y consulta el estado de tus servicios.
+          </p>
+
+          <a href="#solicitudes" class="option-link">
+            Gestionar solicitudes
+            <span>→</span>
+          </a>
+        </article>
+
+        <!-- COMPROBANTES -->
+        <article class="option-card" id="comprobantes">
+          <div class="option-icon icon-green">🧾</div>
+
+          <span class="option-label">DOCUMENTOS</span>
+
+          <h3>Mis comprobantes</h3>
+
+          <p>
+            Consulta las boletas y facturas generadas
+            por los servicios de mantenimiento.
+          </p>
+
+          <a href="#mis-comprobantes" class="option-link">
+            Ver comprobantes
+            <span>→</span>
+          </a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- MIS EQUIPOS -->
+    <section class="section-container" id="mis-equipos">
+
+      <div class="section-heading">
+        <div>
+          <h2>Mis equipos registrados</h2>
+          <p>Consulta las computadoras asociadas a tu cuenta.</p>
+        </div>
+      </div>
+
+      <!-- CARGANDO -->
+      <div class="information-card" *ngIf="cargandoEquipos()">
+        <div class="information-icon">⏳</div>
+        <div>
+          <h3>Cargando equipos...</h3>
+          <p>Estamos consultando tus equipos registrados.</p>
+        </div>
+      </div>
+
+      <!-- ERROR -->
+      <div class="information-card" *ngIf="errorEquipos()">
+        <div class="information-icon">⚠️</div>
+        <div>
+          <h3>No se pudieron cargar los equipos</h3>
+          <p>{{ errorEquipos() }}</p>
+
+          <button
+            class="logout-button"
+            (click)="cargarMisEquipos()">
+            Reintentar
+          </button>
+        </div>
+      </div>
+
+      <!-- SIN EQUIPOS -->
+      <div
+        class="information-card"
+        *ngIf="!cargandoEquipos() && !errorEquipos() && equipos().length === 0">
+
+        <div class="information-icon">💻</div>
+
+        <div>
+          <h3>Aún no tienes equipos registrados</h3>
+          <p>
+            Cuando se registren tus computadoras en el sistema,
+            aparecerán en esta sección.
+          </p>
+        </div>
+      </div>
+
+      <!-- LISTA DE EQUIPOS -->
+      <div
+        class="options-grid"
+        *ngIf="!cargandoEquipos() && !errorEquipos() && equipos().length > 0">
+
+        <article class="option-card" *ngFor="let equipo of equipos()">
+
+          <div class="option-icon icon-blue">💻</div>
+
+          <span class="option-label">
+            {{ equipo.nombreCategoria }}
+          </span>
+
+          <h3>{{ equipo.marca }} {{ equipo.modelo }}</h3>
+
+          <p>
+            <strong>Código:</strong> {{ equipo.idEquipo }}
+          </p>
+
+          <p>
+            <strong>Número de serie:</strong>
+            {{ equipo.numeroSerie || 'No registrado' }}
+          </p>
+
+          <p>
+            <strong>Categoría:</strong>
+            {{ equipo.nombreCategoria }}
+          </p>
+
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- SOLICITUDES DE MANTENIMIENTO -->
+    <section class="section-container" id="solicitudes">
+
+      <div class="section-heading">
+        <div>
+          <h2>Solicitudes de mantenimiento</h2>
+          <p>Registra una nueva solicitud y consulta el estado de las anteriores.</p>
+        </div>
+      </div>
+
+      <!-- Sin equipos: no se puede solicitar -->
+      <div
+        class="information-card"
+        *ngIf="!cargandoEquipos() && !errorEquipos() && equipos().length === 0">
+        <div class="information-icon">ℹ</div>
+        <div>
+          <h3>Necesitas un equipo registrado</h3>
+          <p>Para solicitar mantenimiento primero debe haber un equipo asociado a tu cuenta.</p>
+        </div>
+      </div>
+
+      <!-- FORMULARIO -->
+      <form
+        class="solicitud-form"
+        *ngIf="equipos().length > 0"
+        [formGroup]="solicitudForm"
+        (ngSubmit)="enviarSolicitud()">
+
+        <h3>Nueva solicitud</h3>
+
+        <div class="form-grid">
+
+          <div class="form-field">
+            <label for="idEquipo">Equipo</label>
+            <select id="idEquipo" formControlName="idEquipo">
+              <option [ngValue]="0">Selecciona un equipo</option>
+              <option *ngFor="let equipo of equipos()" [ngValue]="equipo.idEquipo">
+                {{ equipo.marca }} {{ equipo.modelo }}
+              </option>
+            </select>
+            <small
+              class="field-error"
+              *ngIf="solicitudForm.controls.idEquipo.touched && solicitudForm.controls.idEquipo.invalid">
+              Debes seleccionar un equipo.
+            </small>
+          </div>
+
+          <div class="form-field">
+            <label for="prioridad">Prioridad</label>
+            <select id="prioridad" formControlName="prioridad">
+              <option *ngFor="let p of prioridades" [value]="p">{{ p }}</option>
+            </select>
+          </div>
+
+          <div class="form-field full-width">
+            <label for="titulo">Título</label>
+            <input
+              id="titulo"
+              type="text"
+              formControlName="titulo"
+              maxlength="120"
+              placeholder="Ej: La computadora no enciende" />
+            <small
+              class="field-error"
+              *ngIf="solicitudForm.controls.titulo.touched && solicitudForm.controls.titulo.invalid">
+              El título es obligatorio (máximo 120 caracteres).
+            </small>
+          </div>
+
+          <div class="form-field full-width">
+            <label for="descripcion">Descripción del problema</label>
+            <textarea
+              id="descripcion"
+              rows="4"
+              formControlName="descripcion"
+              placeholder="Cuéntanos qué está ocurriendo con tu equipo"></textarea>
+            <small
+              class="field-error"
+              *ngIf="solicitudForm.controls.descripcion.touched && solicitudForm.controls.descripcion.invalid">
+              La descripción es obligatoria.
+            </small>
+          </div>
+
+        </div>
+
+        <div class="alert alert-success" *ngIf="mensajeFormulario()">
+          {{ mensajeFormulario() }}
+        </div>
+
+        <div class="alert alert-error" *ngIf="errorFormulario()">
+          {{ errorFormulario() }}
+        </div>
+
+        <button type="submit" class="primary-button" [disabled]="enviando()">
+          {{ enviando() ? 'Enviando...' : 'Enviar solicitud' }}
+        </button>
+
+      </form>
+
+      <!-- LISTA: cargando -->
+      <div class="information-card" *ngIf="cargandoSolicitudes()">
+        <div class="information-icon">⏳</div>
+        <div>
+          <h3>Cargando solicitudes...</h3>
+          <p>Estamos consultando tus solicitudes.</p>
+        </div>
+      </div>
+
+      <!-- LISTA: error -->
+      <div class="information-card" *ngIf="errorSolicitudes()">
+        <div class="information-icon">⚠️</div>
+        <div>
+          <h3>No se pudieron cargar las solicitudes</h3>
+          <p>{{ errorSolicitudes() }}</p>
+          <button class="logout-button" (click)="cargarMisSolicitudes()">
+            Reintentar
+          </button>
+        </div>
+      </div>
+
+      <!-- LISTA: vacía -->
+      <div
+        class="information-card"
+        *ngIf="!cargandoSolicitudes() && !errorSolicitudes() && solicitudes().length === 0">
+        <div class="information-icon">☷</div>
+        <div>
+          <h3>Aún no tienes solicitudes</h3>
+          <p>Cuando registres una solicitud, aparecerá aquí con su estado.</p>
+        </div>
+      </div>
+
+      <!-- LISTA: con datos -->
+      <div
+        class="table-wrapper"
+        *ngIf="!cargandoSolicitudes() && !errorSolicitudes() && solicitudes().length > 0">
+        <table class="solicitudes-table">
+          <thead>
+            <tr>
+              <th>N°</th>
+              <th>Equipo</th>
+              <th>Título</th>
+              <th>Prioridad</th>
+              <th>Estado</th>
+              <th>Técnico</th>
+              <th>Fecha</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let s of solicitudes()">
+              <td>{{ s.idSolicitud }}</td>
+              <td>{{ s.marcaEquipo }} {{ s.modeloEquipo }}</td>
+              <td>{{ s.titulo }}</td>
+              <td>{{ s.prioridad }}</td>
+              <td>
+                <span class="estado-badge" [ngClass]="claseEstado(s.estado)">
+                  {{ s.estado }}
+                </span>
+              </td>
+              <td>{{ s.nombreTecnico || 'Sin asignar' }}</td>
+              <td>{{ s.fechaSolicitud | date:'dd/MM/yyyy HH:mm' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </section>
+
+    <!-- MIS COMPROBANTES -->
+    <section class="section-container" id="mis-comprobantes">
+
+      <div class="section-heading">
+        <div>
+          <h2>Mis comprobantes</h2>
+          <p>Consulta tus boletas y facturas y descárgalas en PDF.</p>
+        </div>
+      </div>
+
+      <!-- Cargando -->
+      <div class="information-card" *ngIf="cargandoComprobantes()">
+        <div class="information-icon">⏳</div>
+        <div>
+          <h3>Cargando comprobantes...</h3>
+          <p>Estamos consultando tus documentos.</p>
+        </div>
+      </div>
+
+      <!-- Error -->
+      <div class="information-card" *ngIf="errorComprobantes()">
+        <div class="information-icon">⚠️</div>
+        <div>
+          <h3>Ocurrió un problema</h3>
+          <p>{{ errorComprobantes() }}</p>
+          <button class="logout-button" (click)="cargarMisComprobantes()">
+            Reintentar
+          </button>
+        </div>
+      </div>
+
+      <!-- Vacío -->
+      <div
+        class="information-card"
+        *ngIf="!cargandoComprobantes() && !errorComprobantes() && comprobantes().length === 0">
+        <div class="information-icon">🧾</div>
+        <div>
+          <h3>Aún no tienes comprobantes</h3>
+          <p>Cuando se finalice y facture un mantenimiento, tu boleta o factura aparecerá aquí.</p>
+        </div>
+      </div>
+
+      <!-- Con datos -->
+      <div
+        class="table-wrapper"
+        *ngIf="!cargandoComprobantes() && !errorComprobantes() && comprobantes().length > 0">
+        <table class="solicitudes-table">
+          <thead>
+            <tr>
+              <th>Comprobante</th>
+              <th>Tipo</th>
+              <th>Fecha</th>
+              <th>Total</th>
+              <th>Estado</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let c of comprobantes()">
+              <td>{{ c.serie }}-{{ c.numero }}</td>
+              <td>{{ c.tipoComprobante }}</td>
+              <td>{{ c.fechaEmision | date:'dd/MM/yyyy HH:mm' }}</td>
+              <td>S/ {{ c.total | number:'1.2-2' }}</td>
+              <td>
+                <span class="estado-badge" [ngClass]="claseEstado(c.estado)">
+                  {{ c.estado }}
+                </span>
+              </td>
+              <td>
+                <button
+                  *ngIf="c.estado === 'EMITIDO'"
+                  type="button"
+                  class="btn-descargar"
+                  (click)="descargarPdf(c)">
+                  Descargar PDF
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </section>
+
+    <!-- DATOS DE FACTURACIÓN -->
+    <section class="section-container" id="facturacion">
+
+      <div class="section-heading">
+        <div>
+          <h2>Datos de facturación</h2>
+          <p>Necesarios para que se te emita una factura con RUC. Para boleta puedes usar tu DNI.</p>
+        </div>
+      </div>
+
+      <!-- Datos guardados actualmente -->
+      <div class="information-card" *ngIf="perfil()?.numeroDocumento">
+        <div class="information-icon">✔</div>
+        <div>
+          <h3>Datos registrados</h3>
+          <p>
+            {{ perfil()?.tipoDocumento }} {{ perfil()?.numeroDocumento }}
+            <span *ngIf="perfil()?.razonSocial"> — {{ perfil()?.razonSocial }}</span>
+          </p>
+        </div>
+      </div>
+
+      <form
+        class="solicitud-form"
+        [formGroup]="facturacionForm"
+        (ngSubmit)="guardarFacturacion()">
+
+        <div class="form-grid">
+
+          <div class="form-field">
+            <label for="tipoDocumento">Tipo de documento</label>
+            <select id="tipoDocumento" formControlName="tipoDocumento">
+              <option value="DNI">DNI</option>
+              <option value="RUC">RUC</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="numeroDocumento">Número de documento</label>
+            <input
+              id="numeroDocumento"
+              type="text"
+              formControlName="numeroDocumento"
+              inputmode="numeric"
+              [attr.maxlength]="longitudDocumento()"
+              placeholder="Solo números" />
+          </div>
+
+          <div class="form-field full-width">
+            <label for="razonSocial">
+              Razón social
+              {{ facturacionForm.controls.tipoDocumento.value === 'RUC' ? '(obligatoria)' : '(opcional)' }}
+            </label>
+            <input id="razonSocial" type="text" formControlName="razonSocial" />
+          </div>
+
+          <div class="form-field full-width">
+            <label for="direccionFact">Dirección</label>
+            <input id="direccionFact" type="text" formControlName="direccion" />
+          </div>
+
+        </div>
+
+        <div class="alert alert-success" *ngIf="mensajeFacturacion()">
+          {{ mensajeFacturacion() }}
+        </div>
+
+        <div class="alert alert-error" *ngIf="errorFacturacion()">
+          {{ errorFacturacion() }}
+        </div>
+
+        <button type="submit" class="primary-button" [disabled]="guardandoFacturacion()">
+          {{ guardandoFacturacion() ? 'Guardando...' : 'Guardar datos' }}
+        </button>
+
+      </form>
+
+    </section>
+
+    <!-- INFORMACIÓN -->
+    <section class="information-card">
+      <div class="information-icon">ℹ</div>
+
+      <div>
+        <h3>¿Necesitas mantenimiento?</h3>
+        <p>
+          Puedes registrar una solicitud desde la sección
+          de mantenimiento para que nuestro equipo técnico
+          pueda atender tu computadora.
+        </p>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      Sistema de Gestión de Mantenimiento de Computadoras
+    </footer>
+
+  </main>
+</div>

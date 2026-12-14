@@ -1,0 +1,66 @@
+<div class="app-layout">
+
+  <aside class="sidebar">
+
+    <div class="sidebar-brand">
+      <div class="brand-icon">⚙</div>
+      <div>
+        <h2>Mantenimiento</h2>
+        <span>Computadoras</span>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <span class="section-title">MENÚ PRINCIPAL</span>
+
+<nav class="sidebar-menu">
+
+  <!-- Clientes, Equipos, Servicios y Comprobantes se agregan en las próximas fases -->
+
+  <a routerLink="/dashboard"
+     routerLinkActive="active"
+     [routerLinkActiveOptions]="{ exact: true }"
+     class="menu-item">
+    <span>▦</span>
+    Inicio
+  </a>
+  <a routerLink="/clientes" routerLinkActive="active" class="menu-item">
+  <span>♙</span>
+  Clientes
+</a>
+
+<a routerLink="/equipos" routerLinkActive="active" class="menu-item">
+  <span>▣</span>
+  Equipos
+</a>
+
+  <a routerLink="/tecnicos" routerLinkActive="active" class="menu-item">
+    <span>▣</span>
+    Técnicos
+  </a>
+
+  <a routerLink="/solicitudes" routerLinkActive="active" class="menu-item">
+    <span>☷</span>
+    Solicitudes
+  </a>
+
+  <a routerLink="/servicios" routerLinkActive="active" class="menu-item">
+  <span>⚙</span>
+  Servicios
+</a>
+
+</nav>
+    </div>
+
+  </aside>
+
+    <main class="main-content">
+    <div class="barra-superior">
+      <app-menu-usuario />
+    </div>
+
+    <router-outlet></router-outlet>
+  </main>
+
+</div>
+
