@@ -1,37 +1,59 @@
+import { TestBed } from '@angular/core/testing';
+import {
+  ActivatedRouteSnapshot,
+  Router,
+  RouterStateSnapshot,
+  UrlTree,
+  provideRouter,
+} from '@angular/router';
 
-import { inject } from '@angular/core';
-import { CanActivateFn, Router } from '@angular/router';
+import { roleGuard } from './role-guard';
 import { AuthService } from '../services/auth.service';
 
-export const roleGuard: CanActivateFn = (route) => {
+describe('roleGuard', () => {
+  let rolActual: string | null = null;
 
-  const authService = inject(AuthService);
-  const router = inject(Router);
+  const ejecutar = (roles?: string[]) => {
 
-  const rolesPermitidos: string[] = route.data['roles'] || [];
+    const ruta = { data: roles ? { roles } : {} } as unknown as ActivatedRouteSnapshot;
+    return TestBed.runInInjectionContext(() => roleGuard(ruta, {} as RouterStateSnapshot));
+  };
 
-  if (!authService.isAuthenticated()) {
-    return router.createUrlTree(['/login']);
-  }
+  const urlDe = (resultado: unknown) =>
+    TestBed.inject(Router).serializeUrl(resultado as UrlTree);
 
-  const usuario = authService.getUsuario();
-  const rolUsuario = usuario?.nombreRol;
+  beforeEach(() => {
+    rolActual = null;
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([]),
+        {
+          provide: AuthService,
+          useValue: {
+            getUsuario: () => (rolActual ? { nombreRol: rolActual } : null),
 
-  if (rolUsuario && rolesPermitidos.includes(rolUsuario)) {
-    return true;
-  }
+          },
+        },
+      ],
+    });
+  });
 
-  if (rolUsuario === 'ADMIN') {
-    return router.createUrlTree(['/dashboard']);
-  }
+  it('permite el acceso si la ruta no declara roles', () => {
+    expect(ejecutar()).toBe(true);
+  });
 
-  if (rolUsuario === 'CLIENTE') {
-    return router.createUrlTree(['/cliente']);
-  }
+  it('permite el acceso si el rol del usuario está permitido', () => {
+    rolActual = 'ADMIN';
+    expect(ejecutar(['ADMIN'])).toBe(true);
+  });
 
-  if (rolUsuario === 'TECNICO') {
-    return router.createUrlTree(['/tecnico']);
-  }
+  it('redirige a su panel si el rol no corresponde', () => {
 
-  return router.createUrlTree(['/login']);
-};
+    rolActual = 'CLIENTE';
+    expect(urlDe(ejecutar(['ADMIN']))).toBe('/cliente');
+  });
+
+  it('redirige al login si no hay sesión', () => {
+    expect(urlDe(ejecutar(['ADMIN']))).toBe('/login');
+  });
+});
