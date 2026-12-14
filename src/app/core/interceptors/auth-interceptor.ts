@@ -33,7 +33,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
       // 401 = el token venció o no es válido: cerrar sesión y volver al login
       if (error.status === 401) {
         authService.logout();
-        router.navigate(['/login']);
+        void router.navigate(['/login']);
       }
 
       // Se vuelve a lanzar el error para que cada pantalla pueda manejarlo
