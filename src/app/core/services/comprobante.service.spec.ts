@@ -7,7 +7,7 @@ import { ComprobanteService } from './comprobante.service';
 describe('ComprobanteService', () => {
   let service: ComprobanteService;
   let http: HttpTestingController;
-  const API = 'http://localhost:8080/api/comprobantes';
+  const API = '/api/comprobantes';
 
   beforeEach(() => {
     TestBed.configureTestingModule({

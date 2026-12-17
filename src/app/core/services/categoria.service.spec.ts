@@ -7,7 +7,7 @@ import { CategoriaService } from './categoria.service';
 describe('CategoriaService', () => {
   let service: CategoriaService;
   let http: HttpTestingController;
-  const API = 'http://localhost:8080/api/categorias-equipo';
+  const API = '/api/categorias-equipo';
 
   beforeEach(() => {
     TestBed.configureTestingModule({

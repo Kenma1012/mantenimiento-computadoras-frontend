@@ -7,7 +7,7 @@ import { TecnicoService } from './tecnico.service';
 describe('TecnicoService', () => {
   let service: TecnicoService;
   let http: HttpTestingController;
-  const API = 'http://localhost:8080/api/tecnicos';
+  const API = '/api/tecnicos';
 
   beforeEach(() => {
     TestBed.configureTestingModule({

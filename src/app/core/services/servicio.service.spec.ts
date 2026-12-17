@@ -7,7 +7,7 @@ import { ServicioService } from './servicio.service';
 describe('ServicioService', () => {
   let service: ServicioService;
   let http: HttpTestingController;
-  const API = 'http://localhost:8080/api/servicios';
+  const API = '/api/servicios';
 
   beforeEach(() => {
     TestBed.configureTestingModule({

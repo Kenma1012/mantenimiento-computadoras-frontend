@@ -7,7 +7,7 @@ import { EquipoService } from './equipo.service';
 describe('EquipoService', () => {
   let service: EquipoService;
   let http: HttpTestingController;
-  const API = 'http://localhost:8080/api/equipos';
+  const API = '/api/equipos';
 
   beforeEach(() => {
     TestBed.configureTestingModule({

@@ -7,7 +7,7 @@ import { SolicitudService } from './solicitud.service';
 describe('SolicitudService', () => {
   let service: SolicitudService;
   let http: HttpTestingController;
-  const API = 'http://localhost:8080/api/solicitudes';
+  const API = '/api/solicitudes';
 
   beforeEach(() => {
     TestBed.configureTestingModule({

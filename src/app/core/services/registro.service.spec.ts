@@ -7,7 +7,7 @@ import { RegistroService } from './registro.service';
 describe('RegistroService', () => {
   let service: RegistroService;
   let http: HttpTestingController;
-  const API = 'http://localhost:8080/api/registros-mantenimiento';
+  const API = '/api/registros-mantenimiento';
 
   beforeEach(() => {
     TestBed.configureTestingModule({

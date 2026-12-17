@@ -7,7 +7,7 @@ import { ClienteService } from './cliente.service';
 describe('ClienteService', () => {
   let service: ClienteService;
   let http: HttpTestingController;
-  const API = 'http://localhost:8080/api/clientes';
+  const API = '/api/clientes';
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -35,7 +35,7 @@ describe('ClienteService', () => {
     let resultado: unknown;
     service.registrar(datos).subscribe((r) => (resultado = r));
 
-    const req = http.expectOne('http://localhost:8080/api/auth/registro');
+    const req = http.expectOne('/api/auth/registro');
     expect(req.request.method).toBe('POST');
     expect(req.request.body).toEqual(datos);
     req.flush({ ok: true });
