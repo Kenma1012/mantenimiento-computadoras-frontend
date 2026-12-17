@@ -11,7 +11,7 @@ export class EquipoService {
 
   private readonly http = inject(HttpClient);
 
-  private readonly apiUrl = 'http://localhost:8080/api/equipos';
+  private readonly apiUrl = '/api/equipos';
 
   // CLIENTE: sus propios equipos
   listarMisEquipos(): Observable<Equipo[]> {

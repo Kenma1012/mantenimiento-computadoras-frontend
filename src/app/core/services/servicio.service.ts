@@ -11,7 +11,7 @@ export class ServicioService {
 
   private readonly http = inject(HttpClient);
 
-  private readonly apiUrl = 'http://localhost:8080/api/servicios';
+  private readonly apiUrl = '/api/servicios';
 
   listar(): Observable<Servicio[]> {
     return this.http.get<Servicio[]>(this.apiUrl);

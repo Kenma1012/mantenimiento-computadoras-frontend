@@ -11,7 +11,7 @@ export class SolicitudService {
 
   private readonly http = inject(HttpClient);
 
-  private readonly apiUrl = 'http://localhost:8080/api/solicitudes';
+  private readonly apiUrl = '/api/solicitudes';
 
   // ---------- CLIENTE ----------
 

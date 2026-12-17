@@ -11,7 +11,7 @@ export class TecnicoService {
 
   private readonly http = inject(HttpClient);
 
-  private readonly apiUrl = 'http://localhost:8080/api/tecnicos';
+  private readonly apiUrl = '/api/tecnicos';
 
   listar(): Observable<Tecnico[]> {
     return this.http.get<Tecnico[]>(this.apiUrl);

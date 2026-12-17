@@ -11,7 +11,7 @@ export class ComprobanteService {
 
   private readonly http = inject(HttpClient);
 
-  private readonly apiUrl = 'http://localhost:8080/api/comprobantes';
+  private readonly apiUrl = '/api/comprobantes';
 
   // ADMIN: todos los comprobantes
   listarTodos(): Observable<Comprobante[]> {

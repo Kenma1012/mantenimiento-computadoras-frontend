@@ -11,7 +11,7 @@ export class CategoriaService {
 
   private readonly http = inject(HttpClient);
 
-  private readonly apiUrl = 'http://localhost:8080/api/categorias-equipo';
+  private readonly apiUrl = '/api/categorias-equipo';
 
   listar(): Observable<Categoria[]> {
     return this.http.get<Categoria[]>(this.apiUrl);

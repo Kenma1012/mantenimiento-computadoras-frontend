@@ -15,7 +15,7 @@ export class ClienteService {
 
   private readonly http = inject(HttpClient);
 
-  private readonly apiUrl = 'http://localhost:8080/api/clientes';
+  private readonly apiUrl = '/api/clientes';
 
   // ADMIN: todos los clientes
   listar(): Observable<ClienteInfo[]> {
@@ -25,7 +25,7 @@ export class ClienteService {
   // Reutiliza el endpoint de registro: crea el usuario (rol CLIENTE)
   // y su perfil de cliente
   registrar(datos: ClienteCrearRequest): Observable<unknown> {
-    return this.http.post('http://localhost:8080/api/auth/registro', datos);
+    return this.http.post('/api/auth/registro', datos);
   }
 
   // CLIENTE: su propio perfil
